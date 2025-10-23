@@ -6,6 +6,7 @@ interface Book {
   status: string;
   rating: number;
   notes: string;
+  image: string;
 }
 
 interface BookFormProps {
@@ -21,6 +22,7 @@ const BookForm: React.FC<BookFormProps> = ({ initialData, onSubmit, submitText }
     status: "",
     rating: 0,
     notes: "",
+    image: "",
   });
 
   useEffect(() => {
@@ -89,6 +91,16 @@ const BookForm: React.FC<BookFormProps> = ({ initialData, onSubmit, submitText }
           onChange={handleChange}
           min="0"
           max="5"
+          className="w-full border border-gray-300 rounded-lg p-2"
+        />
+      </div>
+       <div className="mb-4">
+        <label className="block mb-1 font-medium">Image URL</label>
+        <input
+          type="text"
+          name="image"
+          value={formData.image}
+          onChange={handleChange}
           className="w-full border border-gray-300 rounded-lg p-2"
         />
       </div>
