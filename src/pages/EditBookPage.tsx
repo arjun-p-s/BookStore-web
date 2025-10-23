@@ -20,7 +20,6 @@ const EditBookPage: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // ✅ Fetch book by ID
   useEffect(() => {
     const fetchBook = async () => {
       try {
@@ -34,7 +33,6 @@ const EditBookPage: React.FC = () => {
     if (id) fetchBook();
   }, [id]);
 
-  // ✅ Update book
   const handleSave = async () => {
     if (!formData) return;
     setLoading(true);
@@ -45,7 +43,7 @@ const EditBookPage: React.FC = () => {
         formData
       );
       console.log("Book updated:", res.data);
-      navigate("/"); // go back to homepage
+      navigate("/");
     } catch (err) {
       console.error(err);
       setError("Failed to update book. Please try again.");
@@ -63,37 +61,51 @@ const EditBookPage: React.FC = () => {
         {error && <p className="text-red-600 mb-4">{error}</p>}
         <div className="space-y-6">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Title</label>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Title
+            </label>
             <input
               type="text"
               value={formData.title}
-              onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, title: e.target.value })
+              }
               className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Author</label>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Author
+            </label>
             <input
               type="text"
               value={formData.author}
-              onChange={(e) => setFormData({ ...formData, author: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, author: e.target.value })
+              }
               className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Description</label>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Description
+            </label>
             <textarea
               value={formData.description}
-              onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, description: e.target.value })
+              }
               className="w-full px-4 py-3 border border-gray-300 rounded-lg resize-none"
               rows={4}
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Rating (0-5)</label>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Rating (0-5)
+            </label>
             <input
               type="number"
               min="0"
@@ -107,7 +119,9 @@ const EditBookPage: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Status</label>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Status
+            </label>
             <select
               value={formData.status}
               onChange={(e) =>
@@ -125,11 +139,15 @@ const EditBookPage: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Image URL</label>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Image URL
+            </label>
             <input
               type="url"
               value={formData.image}
-              onChange={(e) => setFormData({ ...formData, image: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, image: e.target.value })
+              }
               className="w-full px-4 py-3 border border-gray-300 rounded-lg"
             />
             {formData.image && (

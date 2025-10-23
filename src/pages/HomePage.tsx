@@ -24,7 +24,7 @@ const HomePage: React.FC = () => {
         const res = await axios.get<Book[]>("http://localhost:5000/api/books");
         const mappedBooks = res.data.map((b: any) => ({
           ...b,
-          id: b._id, // map _id to id
+          id: b._id,
         }));
         setBooks(mappedBooks);
         console.log(mappedBooks);
@@ -37,7 +37,6 @@ const HomePage: React.FC = () => {
 
   const handleEdit = (book: Book) => {
     console.log("Edit book:", book);
-    // You can open modal or navigate to edit page
     navigate(`/edit-book/${book.id}`);
   };
 

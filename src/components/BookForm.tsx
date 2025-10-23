@@ -15,7 +15,11 @@ interface BookFormProps {
   submitText: string;
 }
 
-const BookForm: React.FC<BookFormProps> = ({ initialData, onSubmit, submitText }) => {
+const BookForm: React.FC<BookFormProps> = ({
+  initialData,
+  onSubmit,
+  submitText,
+}) => {
   const [formData, setFormData] = useState<Book>({
     title: "",
     author: "",
@@ -29,9 +33,16 @@ const BookForm: React.FC<BookFormProps> = ({ initialData, onSubmit, submitText }
     if (initialData) setFormData(initialData);
   }, [initialData]);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >
+  ) => {
     const { name, value } = e.target;
-    setFormData({ ...formData, [name]: name === "rating" ? Number(value) : value });
+    setFormData({
+      ...formData,
+      [name]: name === "rating" ? Number(value) : value,
+    });
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -40,8 +51,13 @@ const BookForm: React.FC<BookFormProps> = ({ initialData, onSubmit, submitText }
   };
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white shadow-lg rounded-2xl p-6 w-full max-w-lg mx-auto">
-      <h2 className="text-2xl font-semibold mb-4 text-gray-800">{submitText}</h2>
+    <form
+      onSubmit={handleSubmit}
+      className="bg-white shadow-lg rounded-2xl p-6 w-full max-w-lg mx-auto"
+    >
+      <h2 className="text-2xl font-semibold mb-4 text-gray-800">
+        {submitText}
+      </h2>
 
       <div className="mb-4">
         <label className="block mb-1 font-medium">Title</label>
@@ -94,7 +110,7 @@ const BookForm: React.FC<BookFormProps> = ({ initialData, onSubmit, submitText }
           className="w-full border border-gray-300 rounded-lg p-2"
         />
       </div>
-       <div className="mb-4">
+      <div className="mb-4">
         <label className="block mb-1 font-medium">Image URL</label>
         <input
           type="text"

@@ -11,7 +11,6 @@ const Header: React.FC = () => {
   return (
     <header className="bg-white shadow-md sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-        {/* Logo / Brand */}
         <Link
           to="/"
           className="flex items-center gap-2 text-2xl font-bold text-orange-600"
@@ -20,7 +19,6 @@ const Header: React.FC = () => {
           BookShelf
         </Link>
 
-        {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-6">
           <NavLink to="/" label="Home" active={location.pathname === "/"} />
           <NavLink
@@ -35,7 +33,6 @@ const Header: React.FC = () => {
           />
         </nav>
 
-        {/* Mobile Menu Button */}
         <button
           onClick={toggleMenu}
           className="md:hidden focus:outline-none text-gray-700"
@@ -44,7 +41,6 @@ const Header: React.FC = () => {
         </button>
       </div>
 
-      {/* Mobile Navigation */}
       {menuOpen && (
         <div className="md:hidden bg-white border-t border-gray-200 shadow-sm">
           <div className="flex flex-col p-4 space-y-3">
